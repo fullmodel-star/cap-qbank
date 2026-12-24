@@ -1,0 +1,376 @@
+/* =====================================================================
+   答案卡造型（2026-12-23，老闆選樣稿乙；915 英語歷屆題庫）
+   語彙：方格紙底、粗黑體＋等寬大數字、答案卡劃記橢圓的選項列、色塊（無外框無陰影）、斜紋色帶、
+        結果頁滿版大分數＋答案卡格（答對深色實心、答錯紅色加雙框、沒寫空心）。
+   只改外觀與版面，不改任何行為。載入順序：放在 index.html 最後（蓋過活潑層 lively-*.css 與頁內樣式）。
+   活潑層（lively-*.css／lively.js）不動：這裡只用更高的優先權覆寫，別支 App 不受影響。
+   會考＝靛紫、學測＝藍靛（html[data-exam]），其餘完全相同。
+   等寬數字字型：IBM Plex Mono（OFL-1.1，vendor/ibm-plex-mono，ASCII 子集）。
+   ===================================================================== */
+@font-face{font-family:"AcMono";font-style:normal;font-weight:500;font-display:swap;
+  src:url(vendor/ibm-plex-mono/ibm-plex-mono-ascii-500-normal.woff2) format("woff2")}
+@font-face{font-family:"AcMono";font-style:normal;font-weight:700;font-display:swap;
+  src:url(vendor/ibm-plex-mono/ibm-plex-mono-ascii-700-normal.woff2) format("woff2")}
+
+/* ---------- 色票（淺色） ---------- */
+html:root:root,html:root:root body{
+  --ac-num:"AcMono","IBM Plex Mono","Bahnschrift","Consolas","Noto Sans TC","Microsoft JhengHei",monospace;
+  --ac-paper:#EEEDF8; --ac-card:#FFFFFF; --ac-line:#D3D0EA; --ac-ink:#17143F; --ac-ink2:#4A4775;
+  --ac-acc:#4338CA; --ac-acct:#FFFFFF; --ac-soft:#E4E2F6; --ac-hero:#1F1A66; --ac-herot:#FFFFFF; --ac-herot2:#D7D3FF;
+  --ac-ok:#0B6B41; --ac-okbg:#DDF3E8; --ac-okk:#0B7A49;
+  --ac-no:#B42318; --ac-nobg:#FDE6E8; --ac-nok:#C42031;
+  --ac-grid:#D3D0EA; --ac-gold:#DE9A45; --muted:var(--ac-ink2);
+  --ac-deep:var(--ac-hero); --ac-mk:#FFFFFF; --ac-flag:#9A5B00;
+  --ac-c0:#C2410C; --ac-c1:#0E7C70; --ac-c2:#2F54D6; --ac-c3:#8A5A00; --ac-c4:#7E3FC4; --ac-c5:#BE2C62;
+  /* 接回 App 與活潑層原本的變數：兩邊的元件自動換色 */
+  --bg:var(--ac-paper); --card:var(--ac-card); --line:var(--ac-line); --ink:var(--ac-ink); --sub:var(--ac-ink2);
+  --accent:var(--ac-acc); --accent2:var(--ac-acc); --soft:var(--ac-soft);
+  --good:var(--ac-ok); --goodbg:var(--ac-okbg); --bad:var(--ac-no); --badbg:var(--ac-nobg); --gold:var(--ac-gold); --shadow:none;
+  --lv-paper:var(--ac-paper); --lv-card:var(--ac-card); --lv-line:var(--ac-line); --lv-text:var(--ac-ink); --lv-muted:var(--ac-ink2);
+  --lv-acc:var(--ac-acc); --lv-soft:var(--ac-soft); --lv-soft2:var(--ac-line); --lv-btn:var(--ac-acc); --lv-btn-d:var(--ac-acc); --lv-ink:var(--ac-acct);
+  --lv-ok:var(--ac-ok); --lv-ok-soft:var(--ac-okbg); --lv-ok-k:var(--ac-okk); --lv-ok-line:var(--ac-okk);
+  --lv-no:var(--ac-no); --lv-no-soft:var(--ac-nobg); --lv-no-k:var(--ac-nok); --lv-no-line:var(--ac-nok);
+  --lv-grid:var(--ac-grid);
+}
+/* 學測：藍靛（只換主色與色塊底） */
+html[data-exam=gsat]:root:root,html[data-exam=gsat]:root:root body{
+  --ac-paper:#ECF0F8; --ac-line:#CFD8EC; --ac-ink:#10213F; --ac-ink2:#44577A; --ac-grid:#CFD8EC;
+  --ac-acc:#2554D6; --ac-soft:#E0E8F8; --ac-hero:#142A66; --ac-herot2:#D6E1FF;
+}
+/* ---------- 色票（深色：手動深色、跟隨系統深色） ---------- */
+html[data-theme=dark]:root:root,html[data-theme=dark]:root:root body{
+  --ac-paper:#0E0C26; --ac-card:#1A1740; --ac-line:#332F6B; --ac-ink:#F2F0FF; --ac-ink2:#BDB8E8;
+  --ac-acc:#A9A2FF; --ac-acct:#0E0C26; --ac-soft:#27235A; --ac-hero:#2A2480; --ac-herot:#FFFFFF; --ac-herot2:#D7D3FF;
+  --ac-ok:#5FE0A5; --ac-okbg:#0F3325; --ac-okk:#5FE0A5;
+  --ac-no:#FF8A94; --ac-nobg:#3B1523; --ac-nok:#FF8A94;
+  --ac-grid:rgba(255,255,255,.055);
+  --ac-deep:#07061A; --ac-mk:#0E0C26; --ac-flag:#F0B84A;
+  --ac-c0:#FF9A66; --ac-c1:#4FD6C4; --ac-c2:#8FA8FF; --ac-c3:#E8B64A; --ac-c4:#C79BFF; --ac-c5:#FF8FB5;
+}
+html[data-theme=dark][data-exam=gsat]:root:root,html[data-theme=dark][data-exam=gsat]:root:root body{--ac-paper:#0A1226; --ac-card:#15213F; --ac-line:#2B3D6B; --ac-acc:#9DB8FF; --ac-soft:#1F2F5E; --ac-hero:#1E3A94; --ac-ink2:#B4C3E8; --ac-herot2:#D6E1FF; --ac-deep:#050A18;}
+@media (prefers-color-scheme:dark){
+  html:root:root:not([data-theme]),html:root:root:not([data-theme]) body{
+    --ac-paper:#0E0C26; --ac-card:#1A1740; --ac-line:#332F6B; --ac-ink:#F2F0FF; --ac-ink2:#BDB8E8;
+    --ac-acc:#A9A2FF; --ac-acct:#0E0C26; --ac-soft:#27235A; --ac-hero:#2A2480; --ac-herot:#FFFFFF; --ac-herot2:#D7D3FF;
+    --ac-ok:#5FE0A5; --ac-okbg:#0F3325; --ac-okk:#5FE0A5;
+    --ac-no:#FF8A94; --ac-nobg:#3B1523; --ac-nok:#FF8A94;
+    --ac-grid:rgba(255,255,255,.055);
+    --ac-deep:#07061A; --ac-mk:#0E0C26; --ac-flag:#F0B84A;
+  --ac-c0:#FF9A66; --ac-c1:#4FD6C4; --ac-c2:#8FA8FF; --ac-c3:#E8B64A; --ac-c4:#C79BFF; --ac-c5:#FF8FB5;
+  }
+  html[data-exam=gsat]:root:root:not([data-theme]),html[data-exam=gsat]:root:root:not([data-theme]) body{--ac-paper:#0A1226; --ac-card:#15213F; --ac-line:#2B3D6B; --ac-acc:#9DB8FF; --ac-soft:#1F2F5E; --ac-hero:#1E3A94; --ac-ink2:#B4C3E8; --ac-herot2:#D6E1FF; --ac-deep:#050A18;}
+}
+
+/* ---------- 底：方格紙 ---------- */
+html body{background-color:var(--ac-paper);background-image:linear-gradient(var(--ac-grid) 1px,transparent 1px),linear-gradient(90deg,var(--ac-grid) 1px,transparent 1px);
+  background-size:24px 24px;background-position:-1px -1px;color:var(--ac-ink)}
+html{background:var(--ac-paper)}
+html body .wrap{padding-left:16px;padding-right:16px}
+
+/* ---------- 數字用等寬粗體 ---------- */
+.stat b,.result .score,.scorebig,.timer,.qhead .cnt,.opt .k,.opt .lab,.pbtn,.qn,.ocard .ob,.wb-n b,.today-main::after,.wmeta .num{
+  font-family:var(--ac-num)!important;letter-spacing:-.02em}
+
+/* ---------- 零陰影、小圓角 ---------- */
+html body .card,html body .mode,html body .pbtn,html body .opt,html body .rev-item,html body .emptycard,html body .today-done,html body .wb-top,
+html body .weakcard,html body .shit,html body .passage,html body .expl,html body .audio,html body .stat,html body .cd,html body .result .big,
+html body .f03q,html body .engqb-toast,html body .tbtn,html body .qn,html body .ncref,html body .ncsample,html body .ncprompt{
+  border-radius:4px;box-shadow:none!important}
+html body .card,html body .rev-item,html body .emptycard,html body .today-done,html body .shit,html body .stat{border:0}
+html body .mode,html body .pbtn,html body .opt{border:0;transition:none}
+html body .mode:active,html body .pbtn:active,html body .opt:not([disabled]):active,html body .btn:not(:disabled):active{transform:none;opacity:.86}
+
+/* ---------- 頁首：深色色塊＋白字（品牌山形換官方白色版，名稱不動） ---------- */
+html body header.rl-appbar{background:var(--ac-deep)!important;color:#fff;--on:#fff;border:0;border-bottom:4px solid var(--ac-acc);box-shadow:none}
+header.rl-appbar::after{display:none!important}
+header.rl-appbar img.rl-glyph{content:url(rl-mark-everest-white.png)}
+header.rl-appbar .rl-title{color:#fff;font-weight:900;letter-spacing:.02em}
+header.rl-appbar .rl-sub{color:var(--ac-herot2)}
+html body header.rl-appbar .iconbtn{background:rgba(255,255,255,.14);color:#fff;border-radius:8px;box-shadow:none;border:0}
+html body header.rl-appbar .lineShareFab,html body header.rl-appbar .reportFab,html body header.rl-appbar .ab-set{border-radius:8px;box-shadow:none;background:#fff;color:var(--ac-hero)}
+html body header.rl-appbar .reportFab{color:var(--ac-ink2)}
+header.rl-appbar .exsw{border:2px solid #fff;border-radius:6px;padding:2px;gap:2px;background:transparent}
+html body header.rl-appbar .exsw button{color:#fff!important;background:transparent!important;border-radius:4px;font-weight:900;letter-spacing:.06em}
+html body header.rl-appbar .exsw button[aria-pressed=true]{background:#fff!important;color:var(--ac-hero)!important}
+
+/* 入口／說明小鈕列 */
+html body .fabsafe-bar .engwc-home,html body .fabsafe-bar .engwc-help{background:var(--ac-card)!important;color:var(--ac-ink)!important;border:0!important;box-shadow:inset 0 0 0 2px var(--ac-ink)!important;border-radius:6px!important}
+
+/* ---------- 頁面標題與分段標題 ---------- */
+.pg-h{font-size:30px;font-weight:900;letter-spacing:.02em;margin:18px 0 12px;line-height:1.2}
+html body .wrap .sect{display:flex;align-items:center;gap:8px;font-size:18px!important;font-weight:900;color:var(--ac-ink);letter-spacing:.02em;margin:22px 0 10px}
+html body .wrap .sect::before{content:"";flex:none;width:6px;height:22px;background:var(--ac-acc)}
+.wrap .sect .lv-line-inline{display:none}
+.muted,.srcline,.mini-stats,.stat-note{color:var(--ac-ink2)}
+
+/* ---------- 今天 ---------- */
+html body .today-main{position:relative;overflow:hidden;border-radius:4px;background:var(--ac-acc);color:var(--ac-acct);padding:20px 20px 22px;min-height:132px;gap:8px;
+  justify-content:flex-end;box-shadow:none}
+html body .today-main::before{content:"";position:absolute;right:-40px;top:-60px;width:210px;height:210px;border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 24px rgba(255,255,255,.08),0 0 0 48px rgba(255,255,255,.06)}
+html body .today-main::after{content:attr(data-n);position:absolute;right:16px;bottom:6px;font-size:104px;line-height:1;font-weight:700;letter-spacing:-.07em;opacity:.96;pointer-events:none}
+html body .today-main .tm-t{position:relative;z-index:1;font-size:26px;font-weight:900;line-height:1.25;max-width:calc(100% - 128px);letter-spacing:.02em}
+html body .today-main .tm-s{position:relative;z-index:1;font-size:15px;font-weight:700;max-width:calc(100% - 128px);opacity:1}
+html body .today-done{background:var(--ac-hero);color:var(--ac-herot)}
+html body .today-done .td-t{color:var(--ac-herot);font-size:28px;font-weight:900}
+html body .today-done .td-s{color:var(--ac-herot2)}
+html body .today-done .btn.ghost{background:#fff;color:var(--ac-hero);box-shadow:none}
+html body .cdline{display:inline-block;background:var(--ac-ink);color:var(--ac-paper);font-weight:900;padding:4px 12px;border-radius:4px;margin:2px 0 10px;font-size:16px;letter-spacing:.04em}
+.overline{color:var(--ac-ink2)}
+html body .offbar{border-radius:4px}
+
+/* 模式卡：色塊頂條、線條圖示 */
+html body .modes .mode{position:relative;background:var(--ac-card);color:var(--ac-ink);padding:16px 14px 14px;--ac-c:var(--ac-acc);border-top:6px solid var(--ac-c)}
+html body .modes .mode:nth-child(6n+1){--ac-c:var(--ac-c0)}html body .modes .mode:nth-child(6n+2){--ac-c:var(--ac-c1)}
+html body .modes .mode:nth-child(6n+3){--ac-c:var(--ac-c2)}html body .modes .mode:nth-child(6n+4){--ac-c:var(--ac-c3)}
+html body .modes .mode:nth-child(6n+5){--ac-c:var(--ac-c4)}html body .modes .mode:nth-child(6n+6){--ac-c:var(--ac-c5)}
+html body .mode .mi,html body .mode .mi[data-tint]{background:transparent;border-radius:0;width:auto;height:auto;color:var(--ac-c,var(--ac-acc));justify-content:flex-start;font-size:24px}
+html body .mode .mi.lv-has-line{color:var(--ac-c,var(--ac-acc))}
+html body .mode .mi .lv-line{width:28px;height:28px;stroke-width:2.2}
+html body .mode .mt{font-size:18px;font-weight:900;margin-top:6px}
+html body .mode .md{color:var(--ac-ink2);font-size:15px!important}
+html body .mode.wide{border-top:0;border-left:6px solid var(--ac-acc)}
+.mode:hover .mi.lv-has-line{transform:none!important}
+@media (prefers-reduced-motion:no-preference){.mode:hover .mi.lv-has-line{transform:none}}
+
+/* 整卷年度：大等寬年份 */
+html body .picker .pbtn{background:var(--ac-card);color:var(--ac-acc);font-size:30px;font-weight:700;line-height:1.05;letter-spacing:-.05em;text-align:left;white-space:nowrap;padding:12px 12px 10px;min-height:96px;border-radius:4px}
+html body .pbtn small{white-space:normal;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;display:block;font-size:15px!important;font-weight:700;letter-spacing:0;color:var(--ac-ink2);margin-top:6px;line-height:1.35}
+html body .pbtn.on{background:var(--ac-acc);color:var(--ac-acct)}html body .pbtn.on small{color:var(--ac-acct)}
+
+/* ---------- 按鈕 ---------- */
+html body .btn{background:var(--ac-acc);color:var(--ac-acct);border-radius:8px;box-shadow:none!important;min-height:54px;font-weight:900;font-size:18px;letter-spacing:.06em}
+html body .btn.ghost{background:transparent;color:var(--ac-ink);box-shadow:inset 0 0 0 2px var(--ac-ink)!important;border:0}
+html body .btn.sm{min-height:44px;font-size:16px;letter-spacing:.02em;border-radius:24px;padding:8px 16px}
+html body .btn:disabled{background:var(--ac-line);color:var(--ac-ink2);opacity:1}
+html body .btn.ghost:disabled{background:transparent;box-shadow:inset 0 0 0 2px var(--ac-line)!important}
+html body .btn.ghost:last-child{margin-bottom:0}
+html body .back{color:var(--ac-ink);font-weight:900;font-size:16px;min-height:44px}
+html body .tbtn{background:var(--ac-card);color:var(--ac-ink);box-shadow:inset 0 0 0 2px var(--ac-ink)!important;border:0;font-weight:900;min-height:44px;border-radius:6px}
+html body .tbtn[aria-pressed=true]{background:var(--ac-ink);color:var(--ac-paper)}
+html body .runbar .iconbtn,html body #v-run .iconbtn{background:var(--ac-card);color:var(--ac-ink);border-radius:8px;box-shadow:inset 0 0 0 2px var(--ac-ink)!important}
+html body #v-run .iconbtn.faved{background:var(--ac-ink);color:var(--ac-paper)}
+html body .foot{background:linear-gradient(transparent,var(--ac-paper) 36%);border:0;padding-top:18px}
+html body .foot .btn{min-height:56px}
+
+/* ---------- 底部選單 ---------- */
+html body .nav{background:var(--ac-deep);border:0}
+html body .nav button{position:relative;color:var(--ac-herot2);font-weight:900;font-size:13px;min-height:58px}
+html body .nav button .ni{background:transparent!important;border-radius:0;height:26px}
+html body .nav button.on{color:#fff;background:rgba(255,255,255,.12)}
+html body .nav button.on::before{content:"";position:absolute;top:0;left:18%;right:18%;height:4px;background:#fff}
+
+/* ---------- 作答：進度、標籤、文章、題幹 ---------- */
+html body .qhead{gap:12px;margin:10px 0 12px}
+html body .qhead .prog{height:12px;border-radius:0;background:var(--ac-line)}
+html body .qhead .prog i{background:var(--ac-acc);border-radius:0}
+html body .qhead .cnt{font-size:20px;font-weight:700;color:var(--ac-ink);letter-spacing:-.04em}
+html body .timer{background:var(--ac-ink);color:var(--ac-paper);border-radius:4px;font-size:16px!important;font-weight:700;min-height:44px;padding:0 14px}
+html body .timer.ghost{background:transparent;color:var(--ac-ink2);box-shadow:inset 0 0 0 2px var(--ac-ink2)}
+.runtitle{color:var(--ac-ink2);font-weight:900}
+html body .tag,html body .chip{background:var(--ac-acc);color:var(--ac-acct);border-radius:4px;font-weight:900;padding:3px 10px;font-size:13px!important}
+html body .tag .lv-line-inline{margin-right:.2em}
+html body .qlabel{background:transparent;color:var(--ac-ink);box-shadow:inset 0 0 0 1.5px var(--ac-ink2);border-radius:4px;font-weight:700}
+html body .stem{background:var(--ac-card);color:var(--ac-ink);border-radius:4px;padding:14px 14px;font-weight:700;margin:10px 0 12px;line-height:1.65}
+html body .qcard .stem{margin-top:8px}
+html body .passage{background:var(--ac-card);color:var(--ac-ink);border:0;border-left:8px solid var(--ac-acc);padding:14px 16px}
+html body .passage .pg{color:var(--ac-ink2);font-weight:900}
+html body .qpics img{border-radius:4px;border:0}
+html body .qpic-tip{color:var(--ac-ink2);font-size:15px}
+html body .audio{background:var(--ac-card);color:var(--ac-ink);padding:12px 14px;border-left:8px solid var(--ac-acc)}
+html body .audio button{background:var(--ac-acc);color:var(--ac-acct);border-radius:50%;box-shadow:none;width:52px;height:52px}
+html body .audio .lab small,html body .audio .alab{color:var(--ac-ink2)}
+
+/* ---------- 選項：答案卡劃記列 ---------- */
+html body .opts{gap:8px}
+html body .opt{background:var(--ac-card);color:var(--ac-ink);padding:8px 14px;gap:14px;align-items:center;min-height:56px}
+html body .opt .k,html body .opt .lab{flex:0 0 48px;width:48px;height:32px;border-radius:50%;background:transparent;color:var(--ac-ink2);
+  box-shadow:inset 0 0 0 2.5px var(--ac-ink2);font-size:18px;font-weight:700;display:grid;place-items:center}
+html body .opt .v{font-weight:500;flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+html body .opt.sel{background:var(--ac-card);box-shadow:inset 6px 0 0 var(--ac-acc)!important;border:0!important}
+html body .opt.sel .k{background:var(--ac-ink);color:var(--ac-paper);box-shadow:inset 0 0 0 2.5px var(--ac-ink)}
+html body .opt .om{font-size:15px!important;font-weight:900;margin-left:auto;border-radius:4px;padding:2px 8px}
+html body .opt .om.sel{background:transparent;color:var(--ac-ink);font-size:22px!important;padding:0}
+html body .opt.correct,html body .opt.ok{background:var(--ac-okbg);color:var(--ac-ink);box-shadow:inset 6px 0 0 var(--ac-okk)!important;border:0!important}
+html body .opt.correct .k,html body .opt.ok .lab{background:var(--ac-okk);color:var(--ac-mk);box-shadow:inset 0 0 0 2.5px var(--ac-okk)}
+html body .opt.correct .om.ok,html body .opt.ok .om.ok{background:transparent;color:var(--ac-ok)}
+html body .opt.wrong,html body .opt.no{background:var(--ac-nobg);color:var(--ac-ink);box-shadow:inset 6px 0 0 var(--ac-nok)!important;border:0!important}
+html body .opt.wrong .k,html body .opt.no .lab{background:var(--ac-nok);color:var(--ac-mk);box-shadow:inset 0 0 0 2.5px var(--ac-nok)}
+html body .opt.wrong .om.no,html body .opt.no .om.no{background:transparent;color:var(--ac-no)}
+html body .opt[disabled]{opacity:1}
+html body .opt .lv-opt-word{font-family:inherit}
+
+/* ---------- 判定區：斜紋色帶大字 ---------- */
+html body .fb{border-radius:0;margin-top:14px;padding:14px 16px;font-size:20px!important;font-weight:900;line-height:1.35;color:var(--ac-ink)}
+html body .fb.ok,html body .fb.good{border-top:4px solid var(--ac-okk);background:repeating-linear-gradient(135deg,var(--ac-okbg) 0 14px,var(--ac-card) 14px 28px);color:var(--ac-ok)}
+html body .fb.no,html body .fb.bad{border-top:4px solid var(--ac-nok);background:repeating-linear-gradient(135deg,var(--ac-nobg) 0 14px,var(--ac-card) 14px 28px);color:var(--ac-no)}
+html body .fb .sched,html body .fb .learned .ls{color:var(--ac-ink);font-size:15px;font-weight:700}
+html body .fb .sched{margin-top:4px}
+html body .fb.good b,html body .fb.bad b{color:inherit}
+html body .fb:empty{display:none}
+html body .learned .lb{color:var(--ac-ok);font-family:var(--ac-num)}
+html body .why{background:var(--ac-card);padding:12px 14px;border-radius:4px;color:var(--ac-ink);margin-top:10px}
+html body .why .btn[aria-pressed=true]{background:var(--ac-ink)!important;color:var(--ac-paper)!important;box-shadow:inset 0 0 0 2px var(--ac-ink)!important}
+html body .expl{background:var(--ac-card);color:var(--ac-ink);border:0;border-left:8px solid var(--ac-acc);padding:12px 14px;margin-top:12px}
+html body .expl .ans1{font-family:var(--ac-num);font-weight:700;color:var(--ac-acc);font-size:18px}
+
+/* ---------- 結果：滿版大分數＋答案卡格 ---------- */
+.lv-stamp-result,.lv-stamp{display:none!important}
+html body .result .big.card{background:var(--ac-hero);color:var(--ac-herot);border-radius:0;margin:0 -16px 14px;padding:22px 20px 22px;text-align:left;position:relative;overflow:hidden}
+html body .result .big.card::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 24px rgba(255,255,255,.06),0 0 0 48px rgba(255,255,255,.045)}
+html body .result .big>*{position:relative;z-index:1}
+html body .result .rs-t{color:var(--ac-herot2);font-weight:900;font-size:16px}
+html body .result .score{color:var(--ac-herot);font-size:112px;font-weight:700;line-height:.95;letter-spacing:-.07em;margin:6px 0 2px}
+html body .result .score .den{color:var(--ac-herot2);font-size:36px;letter-spacing:-.03em}
+html body .result .rs-l,html body .result .rs-n{color:var(--ac-herot2);font-size:15px;font-weight:700}
+html body .result .big .learned .lb{color:#fff}
+html body .result .big .learned .ls{color:var(--ac-herot2)}
+html body .result .big .btn{background:#fff;color:var(--ac-hero)}
+html body .ocard{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;padding:5px;margin:0 0 6px}
+html body .ocard .ob{width:44px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1;
+  box-shadow:inset 0 0 0 2.5px var(--ac-ink2);color:var(--ac-ink2);background:transparent}
+html body .ocard .ob.d{background:var(--ac-ink);color:var(--ac-paper);box-shadow:inset 0 0 0 2.5px var(--ac-ink)}
+html body .ocard .ob.x{background:var(--ac-nok);color:var(--ac-mk);box-shadow:inset 0 0 0 2.5px var(--ac-nok),0 0 0 3px var(--ac-card),0 0 0 5px var(--ac-nok)}
+html body .oleg{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:15px;color:var(--ac-ink2);font-weight:700}
+html body .oleg span{display:inline-flex;align-items:center;gap:6px}
+html body .oleg i{display:inline-block;width:26px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--ac-ink2)}
+html body .oleg i.d{background:var(--ac-ink);box-shadow:inset 0 0 0 2.5px var(--ac-ink)}
+html body .oleg i.x{background:var(--ac-nok);box-shadow:inset 0 0 0 2.5px var(--ac-nok),0 0 0 2px var(--ac-card),0 0 0 4px var(--ac-nok);margin:0 3px}
+html body .bar .lb{font-weight:700;font-size:15px}
+html body .bar .lb span:last-child{font-family:var(--ac-num);font-weight:700}
+html body .bar .track{height:12px;border-radius:0;background:var(--ac-line)}
+html body .bar .track i{border-radius:0}
+
+/* ---------- 錯題本 ---------- */
+html body .wb-top{background:var(--ac-hero);color:var(--ac-herot);border-radius:0;margin:0 -16px 12px;padding:18px 20px 20px;position:relative;overflow:hidden}
+html body .wb-top::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 22px rgba(255,255,255,.06),0 0 0 44px rgba(255,255,255,.045)}
+html body .wb-top>*{position:relative;z-index:1}
+html body .wb-top .wb-n{font-size:18px;font-weight:900;margin-bottom:6px;color:var(--ac-herot)}
+html body .wb-top .wb-n b{display:inline-block;font-size:96px;line-height:1;color:var(--ac-herot);font-weight:700;letter-spacing:-.07em;margin:0 6px 0 10px;vertical-align:-.02em}
+html body .wb-top .btn{background:#fff;color:var(--ac-hero)}
+html body .wb-top .muted{color:var(--ac-herot2)}
+html body .wb-alt .btn.ghost{background:var(--ac-card)}
+html body .wb-alt .btn small{color:var(--ac-ink2)}
+html body .rev-item{background:var(--ac-card);color:var(--ac-ink);border:0;border-left:0;box-shadow:inset 8px 0 0 var(--ac-nok)!important;padding:12px 14px 12px 22px;margin-bottom:8px}
+html body .rev-item .q{font-weight:700;line-height:1.55}
+html body .rev-item .tag{font-family:var(--ac-num);margin-right:8px}
+html body .wmeta{font-weight:700;color:var(--ac-ink)}
+html body .wmeta .dots,html body .dots{color:var(--ac-ink);font-size:16px;font-family:inherit;letter-spacing:2px}
+html body .ncdet summary{min-height:44px;display:flex;align-items:center;color:var(--ac-acc);font-weight:900;font-size:16px}
+html body .emptycard{background:var(--ac-card);color:var(--ac-ink);border:0;box-shadow:inset 0 0 0 2px var(--ac-ink)!important}
+
+/* ---------- 弱點 ---------- */
+html body .weakcard{background:var(--ac-card);border:0;border-top:6px solid var(--ac-nok)}
+html body .weakcard .wk-t{color:var(--ac-ink);font-weight:900}
+html body #v-diagnose .card{counter-reset:rk}
+html body .trow{counter-increment:none;position:relative;gap:12px;padding:10px 0;border-bottom:0;min-height:76px}
+html body .trow:has(.track){counter-increment:rk}
+html body .trow::before{content:"—";flex:none;align-self:stretch;width:48px;display:grid;place-items:center;background:var(--ac-line);color:var(--ac-ink2);font:700 28px var(--ac-num)}
+html body .trow:has(.track)::before{content:counter(rk);background:var(--ac-acc);color:var(--ac-acct)}
+html body .trow:has(.track):nth-of-type(-n+2)::before{background:var(--ac-nok);color:var(--ac-mk)}
+html body .trow .tr-l b{font-size:17px;font-weight:900}
+html body .trow .tr-l small{color:var(--ac-ink2)}
+html body .trow .track{height:10px;border-radius:0;background:var(--ac-line)}
+html body .trow .track i{border-radius:0}
+html body .wkseg{background:var(--ac-line);border:0;border-radius:6px;padding:4px;gap:4px}
+html body .seg{border:0;border-radius:6px;background:var(--ac-line);padding:4px;gap:4px;overflow:visible}
+html body .seg button{background:transparent;color:var(--ac-ink2);border-radius:4px;font-weight:900;min-height:44px;font-size:16px}
+html body .seg button[aria-checked=true]{background:var(--ac-ink);color:var(--ac-paper)}
+
+/* ---------- 設定、搜尋、非選 ---------- */
+html body .setrow{border-bottom:2px solid var(--ac-line)}
+html body .setrow .l small{color:var(--ac-ink2);font-size:15px}
+html body .switch{border-radius:4px;background:var(--ac-line);box-shadow:inset 0 0 0 2px var(--ac-ink2);width:52px;height:30px}
+html body .switch i{border-radius:2px;background:var(--ac-ink2);width:20px;height:20px;top:5px;left:5px}
+html body .switch.on{background:var(--ac-acc);box-shadow:inset 0 0 0 2px var(--ac-acc)}
+html body .switch.on i{left:27px;background:var(--ac-acct)}
+html body .dinput,html body .sf select,html body #sq{border:0;border-radius:4px;box-shadow:inset 0 0 0 2px var(--ac-ink);background:var(--ac-card);color:var(--ac-ink)}
+html body .about{color:var(--ac-ink2)}
+html body .shit{background:var(--ac-card);color:var(--ac-ink);box-shadow:inset 6px 0 0 var(--ac-line)!important;padding-left:18px}
+html body .shit.sjump{box-shadow:inset 6px 0 0 var(--ac-acc)!important;border:0}
+html body .scount,html body .swhere,html body .sf span{color:var(--ac-ink2)}
+html body mark{background:#FFE58A;color:#17143F}
+html body .ncref,html body .ncsample,html body .ncprompt{background:var(--ac-paper);color:var(--ac-ink);border-radius:4px}
+html body .nc-item{border-bottom:2px solid var(--ac-line)}
+
+/* ---------- 對話框、題號面板 ---------- */
+html body .f03q-bg{background:rgba(7,6,26,.6)}
+html body .f03q{background:var(--ac-card);color:var(--ac-ink);border-radius:4px 4px 0 0;border-top:6px solid var(--ac-acc)}
+html body .f03q-t{font-size:22px;font-weight:900}
+html body .f03q-d,html body .f03q-s{color:var(--ac-ink2)}
+html body .f03q .f03q-x{color:var(--ac-no)}
+html body .qgrid{gap:8px}
+html body .qn{background:transparent;color:var(--ac-ink2);border:0;border-radius:50%;min-height:44px;height:44px;font-weight:700;font-size:15px;box-shadow:inset 0 0 0 2.5px var(--ac-ink2)}
+html body .qn.unseen{background:transparent;box-shadow:none;border:2.5px dashed var(--ac-ink2);color:var(--ac-ink2)}
+html body .qn.todo{box-shadow:inset 0 0 0 2.5px var(--ac-ink2);color:var(--ac-ink)}
+html body .qn.done{background:var(--ac-ink);color:var(--ac-paper);box-shadow:inset 0 0 0 2.5px var(--ac-ink)}
+html body .qn.flag{background:var(--ac-card);color:var(--ac-ink);box-shadow:inset 0 0 0 3px var(--ac-flag),0 0 0 2px var(--ac-card)}
+html body .qn.cur{outline:3px solid var(--ac-acc);outline-offset:2px}
+html body .legend .qn{width:34px;min-width:34px;min-height:24px;height:24px;font-size:13px}
+html body .engqb-toast{background:var(--ac-ink);color:var(--ac-paper)}
+
+/* ---------- 頁尾簽名（品牌層）：只跟著底色 ---------- */
+html body .rl-signature,html body .rl-signature p,html body .rl-signature span,html body .rl-signature summary,html body .rl-signature .rl-disc-body,html body .rl-signature a{color:var(--ac-ink2)}
+html body .rl-signature a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 6px;text-decoration:underline}
+html body header.rl-appbar .rl-sub{font-size:13px}
+html body .rl-signature :not(img),html body .rdg-foot :not(img){opacity:1!important}
+html body .rdg-foot,html body .rdg-foot *,html body .rl-mkcol span,html body .rl-sig-by{color:var(--ac-ink2)!important;opacity:1!important}
+html body .rdg-foot{border-top:2px solid var(--ac-line)}
+html body .rdg-install button{border-radius:8px}
+
+/* ---------- 窄手機 ---------- */
+@media (max-width:360px){
+  html body .opt{gap:10px;padding-left:10px;padding-right:10px}
+  html body .opt .k,html body .opt .lab{flex-basis:44px;width:44px}
+  html body .today-main .tm-t{font-size:22px}
+  html body .foot .btn{font-size:16px;letter-spacing:0}
+  html body .today-main::after{font-size:84px}
+  html body .result .score{font-size:92px}html body .wb-top .wb-n b{font-size:80px}
+  html body .picker .pbtn{font-size:26px}
+}
+/* ---------- 寬螢幕：色塊不要拉成整排 ---------- */
+@media (min-width:820px){
+  html body .result .big.card,html body .wb-top{margin-left:0;margin-right:0;border-radius:4px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* =====================================================================
+   2026-12-23 第二輪剩餘項目（B2 回文章、B8 搜尋摘要、B10 骨架、B12 成績條色、B14／B15 入口列、B17 安裝提示、低分結果頁）
+   ===================================================================== */
+html:root:root,html:root:root body{--ac-warn:#B45309; --ac-calm:#3E4A66}
+html[data-theme=dark]:root:root,html[data-theme=dark]:root:root body{--ac-warn:#F0B84A; --ac-calm:#2B3652}
+@media (prefers-color-scheme:dark){html:root:root:not([data-theme]),html:root:root:not([data-theme]) body{--ac-warn:#F0B84A; --ac-calm:#2B3652}}
+
+/* B10 載入骨架：script 還在解析時，首頁位置先有東西 */
+.boot{padding:6px 0 20px}
+.boot-t{font-size:22px;font-weight:900;color:var(--ac-ink,#17143F);margin:8px 0 14px}
+.boot-b{height:84px;background:var(--ac-line,#D3D0EA);margin-bottom:12px;opacity:.7;animation:bootp 1.4s ease-in-out infinite}
+.boot-b.s{height:44px;width:70%}
+.boot-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.boot-g i{height:72px;background:var(--ac-line,#D3D0EA);opacity:.55;animation:bootp 1.4s ease-in-out infinite}
+@keyframes bootp{50%{opacity:.25}}
+
+/* B2 手機題組：浮動〔回文章〕 */
+html body .topass{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:40;min-height:44px;padding:0 16px;border:0;border-radius:8px;
+  background:var(--ac-ink);color:var(--ac-paper);font:900 15px/1 inherit;font-family:inherit;box-shadow:0 0 0 2px var(--ac-paper);cursor:pointer}
+html body .topass[hidden]{display:none}
+
+/* 結果頁：低分（<40%）沉穩色、分數縮小；中段維持原樣只多一句話 */
+html body .result .big.card.lo{background:var(--ac-calm)}
+html body .result .big.card.lo .score{font-size:72px;letter-spacing:-.05em}
+html body .result .big.card.lo .score .den{font-size:28px}
+html body .result .big.card.lo::after{display:none}
+html body .result .rs-enc{margin-top:10px;font-size:16px;font-weight:800;line-height:1.6;color:var(--ac-herot)}
+html body .result .rs-miss{width:100%;margin:14px 0 6px;min-height:48px}
+html body .result .insthint{font-size:15px;line-height:1.7}
+html body .result .insthint .btn{display:block;width:100%;margin-top:8px}
+@media (max-width:360px){html body .result .big.card.lo .score{font-size:60px}}
+
+/* B8 搜尋結果：本題標示 */
+html body .ssub{display:block;margin-top:6px;font-size:15px;line-height:1.5;font-weight:700;border-left:4px solid var(--ac-acc);padding-left:8px;color:var(--ac-ink)}
+html body .ssub b{font-family:var(--ac-num);color:var(--ac-acc)}
+
+/* B14 寬螢幕：其他練習兩張撐滿一列；入口列與內容同左緣 */
+@media (min-width:820px){html body .modes.m2{grid-template-columns:1fr 1fr}}
+html body .fabsafe-bar{max-width:var(--wrap);padding-left:16px;padding-right:16px}
+/* B15 子頁只留頁內的返回：入口列（⬅ 入口、❓）只在首頁顯示 */
+body:has(#v-home.hidden) .fabsafe-bar{display:none}
